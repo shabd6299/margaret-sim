@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Margaret practice conversation</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">Care student practice · fictional scenario</p>
+        <h1>A conversation with Margaret</h1>
+        <p class="lede">
+          Margaret is 82, lives in a care home, and has mild memory loss. She is
+          reluctant to have a shower. Speak with her as you would in practice.
+        </p>
+      </header>
+
+      <section class="layout">
+        <aside class="side">
+          <section class="card brief">
+            <h2>Your task</h2>
+            <p>
+              Help Margaret feel safe. There is no need to win the shower. Listen,
+              ask, and respect her pace.
+            </p>
+            <ul>
+              <li>Use your voice. Margaret will answer by voice.</li>
+              <li>She remembers what you said earlier.</li>
+              <li>If you feel genuinely distressed, say so. The practice will pause.</li>
+            </ul>
+            <p class="privacy">No real student or resident data is used.</p>
+          </section>
+
+          <section class="card settings">
+            <h2>LLM settings</h2>
+            <p>Leave the token empty to use local Llama 3. Paste any provider token to use that model instead.</p>
+            <label for="llmProvider">Provider</label>
+            <select id="llmProvider">
+              <option value="auto">Auto-detect from token</option>
+              <option value="ollama">Local Llama 3 (Ollama)</option>
+              <option value="openai">OpenAI</option>
+              <option value="groq">Groq</option>
+              <option value="anthropic">Anthropic</option>
+              <option value="openrouter">OpenRouter</option>
+              <option value="xai">xAI</option>
+              <option value="gemini">Google Gemini</option>
+              <option value="custom">Custom OpenAI-compatible</option>
+            </select>
+            <label for="llmToken">API token</label>
+            <input id="llmToken" type="password" autocomplete="off" placeholder="Paste your LLM token" />
+            <label for="llmModel">Model (optional)</label>
+            <input id="llmModel" type="text" placeholder="Leave blank for the default model" />
+            <label for="llmBaseUrl">Base URL (custom only)</label>
+            <input id="llmBaseUrl" type="url" placeholder="https://api.example.com/v1" />
+            <button id="saveLlmBtn" class="primary" type="button">Save LLM settings</button>
+            <p id="llmStatus" class="llm-status">Using local Llama 3</p>
+          </section>
+        </aside>
+
+        <section class="card stage" id="stage">
+          <div class="status-row">
+            <div>
+              <p class="label">Resident</p>
+              <h2>Margaret</h2>
+            </div>
+          </div>
+          <p id="status" class="status-banner" data-state="ready" aria-live="assertive">Ready when you are</p>
+
+          <div id="transcript" class="transcript" aria-live="polite">
+            <p class="empty">Start the session, then speak or type.</p>
+          </div>
+          <p id="liveCaption" class="live-caption hidden" aria-live="polite"></p>
+
+          <div class="controls">
+            <button id="startBtn" class="primary" type="button">Start conversation</button>
+            <button id="talkBtn" class="talk" type="button" disabled>Talk</button>
+            <button id="endBtn" class="ghost" type="button" disabled>End and get feedback</button>
+          </div>
+
+          <form id="typeForm" class="type-form">
+            <label for="typed">Or type if the microphone is unavailable</label>
+            <div class="type-row">
+              <input id="typed" name="typed" type="text" maxlength="400" disabled placeholder="Type what you would say" />
+              <button id="sendBtn" type="submit" disabled>Send</button>
+            </div>
+          </form>
+        </section>
+      </section>
+
+      <section id="feedback" class="card feedback hidden">
+        <h2>Feedback</h2>
+        <article>
+          <h3>Communication</h3>
+          <p id="fbCommunication"></p>
+        </article>
+        <article>
+          <h3>Consent</h3>
+          <p id="fbConsent"></p>
+        </article>
+        <article>
+          <h3>Dignity</h3>
+          <p id="fbDignity"></p>
+        </article>
+      </section>
+
+      <div id="distress" class="overlay hidden" role="alertdialog" aria-labelledby="distressTitle">
+        <div class="overlay-card">
+          <h2 id="distressTitle">Practice paused</h2>
+          <p>
+            If you are feeling distressed, stop now and speak with your trainer.
+            You do not need to continue this conversation.
+          </p>
+          <button id="distressRestartBtn" class="primary" type="button">Start a new conversation later</button>
+        </div>
+      </div>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
