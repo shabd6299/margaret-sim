@@ -62,7 +62,8 @@ To use a hosted model, choose a provider under **LLM settings**, paste your key,
 | POST | `/api/session/start` | Start a session |
 | POST | `/api/session/{id}/turn` | Send what the student said |
 | POST | `/api/session/{id}/end` | End and get feedback |
-
+## Cost per session
+With local Llama 3 and Edge TTS there is no paid API call, so the running cost is effectively electricity only. A hosted speech-and-LLM version would add speech-to-text, model and text-to-speech charges.
 ## Limitations
 
 - Prototype for local use only. There is no authentication, and a custom base URL is requested by the server, so do not deploy it publicly as is.
